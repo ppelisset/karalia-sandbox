@@ -7,7 +7,7 @@ import (
 
 // Transfer moves n units from one item to another.
 func (s *Store) Transfer(ctx context.Context, from, to int64, n int) error {
-	if _, err := s.db.ExecContext(ctx, "UPDATE items SET quantity = quantity + ? WHERE id = ?", n, from); err != nil {
+	if _, err := s.db.ExecContext(ctx, "UPDATE items SET quantity = quantity - ? WHERE id = ?", n, from); err != nil {
 		return fmt.Errorf("transfer out: %w", err)
 	}
 	if _, err := s.db.ExecContext(ctx, "UPDATE items SET quantity = quantity + ? WHERE id = ?", n, to); err != nil {
