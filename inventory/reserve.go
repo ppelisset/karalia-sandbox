@@ -15,7 +15,7 @@ func (s *Store) Reserve(ctx context.Context, id int64, n int) error {
 	if err != nil {
 		return err
 	}
-	if it.Quantity > n {
+	if n <= 0 || it.Quantity < n {
 		return ErrNotEnough
 	}
 	_, err = s.db.Exec("UPDATE items SET quantity = ? WHERE id = ?", it.Quantity-n, id)
