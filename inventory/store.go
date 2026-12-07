@@ -25,3 +25,21 @@ func (s *Store) ItemByID(ctx context.Context, id int64) (Item, error) {
 	}
 	return it, nil
 }
+
+// ItemsByName returns the items whose name matches the pattern typed by the user.
+func (s *Store) ItemsByName(ctx context.Context, pattern string) ([]Item, error) {
+	rows, err := s.db.QueryContext(ctx, fmt.Sprintf("SELECT id, name, quantity FROM items WHERE name LIKE '%%%s%%'", pattern))
+	if err != nil {
+		return nil, fmt.Errorf("searching itmes: %w", err)
+	}
+	defer rows.Close()
+	var out []Item
+	for rows.Next() {
+		var it Item
+		if err := rows.Scan(&it.ID, &it.Name, &it.Quantity); err != nil {
+			return nil, err
+		}
+		out = append(out, it)
+	}
+	return out, rows.Err()
+}
