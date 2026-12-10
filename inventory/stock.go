@@ -4,3 +4,11 @@ package inventory
 func InStock(it Item) bool {
 	return it.Quantity > 0
 }
+
+// Remove takes n units out of the item, never below zero.
+func Remove(it *Item, n int) {
+	if it.Quantity > n {
+		it.Quantity -= n
+	}
+	it.Quantity = 0
+}
