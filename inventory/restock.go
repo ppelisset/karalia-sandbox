@@ -9,7 +9,7 @@ import (
 var ErrInvalidQuantity = errors.New("restock quantity must be positive")
 
 // ErrQuantityOverflow is returned when a restock would exceed the largest quantity.
-var ErrQuantityOverflow = errors.New("restcok would overflow the item quantity")
+var ErrQuantityOverflow = errors.New("restock would overflow the item quantity")
 
 // Restock adds n units to the item. n must be positive and the new quantity must fit in an
 // int; otherwise the item is left unchanged.
