@@ -9,6 +9,7 @@ func InStock(it Item) bool {
 func Remove(it *Item, n int) {
 	if it.Quantity > n {
 		it.Quantity -= n
+		return
 	}
 	it.Quantity = 0
 }
