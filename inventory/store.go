@@ -28,7 +28,7 @@ func (s *Store) ItemByID(ctx context.Context, id int64) (Item, error) {
 
 // ItemsByName returns the items whose name contains name.
 func (s *Store) ItemsByName(ctx context.Context, name string) ([]Item, error) {
-	rows, err := s.db.QueryContext(ctx, fmt.Sprintf("SELECT id, name, quantity FROM items WHERE name LIKE '%%%s%%'", name))
+	rows, err := s.db.QueryContext(ctx, "SELECT id, name, quantity FROM items WHERE name LIKE '%' || ? || '%'", name)
 	if err != nil {
 		return nil, fmt.Errorf("searching items by name %q: %w", name, err)
 	}
