@@ -13,3 +13,8 @@ func Reserve(it *Item, n int) bool {
 	}
 	return false
 }
+
+// Release gives back n units of the item.
+func Release(it *Item, n int) {
+	it.Quantity += n
+}
