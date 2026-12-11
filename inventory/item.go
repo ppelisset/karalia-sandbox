@@ -7,3 +7,6 @@ type Item struct {
 	Name     string
 	Quantity int
 }
+
+// MaxStock is the most units an item can hold.
+const MaxStock = 1000
