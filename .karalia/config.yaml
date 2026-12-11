@@ -1,7 +1,7 @@
 # Karalia configuration of this repository (BACK-978), read on the default branch.
 review:
   language: fr
-  level: deep
+  auto: false
   skip_labels: [skip-review, wip]
 hooks:
   env:
