@@ -1,12 +1,3 @@
-# Karalia configuration of this repository (BACK-978), read on the default branch.
 review:
-  language: fr
-  skip_labels: [skip-review, wip]
-hooks:
-  env:
-    FROM_REPO: sandbox-main
-  prepare:
-    command: [.karalia/hooks/prepare.sh]
-    timeout: 2m
-  cleanup:
-    command: [.karalia/hooks/cleanup.sh]
+  auto: false
+  language: en
