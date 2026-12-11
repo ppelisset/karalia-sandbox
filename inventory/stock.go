@@ -7,6 +7,6 @@ func InStock(it Item) bool {
 
 // Restock returns the item with n more units.
 func Restock(it Item, n int) Item {
-	it.Quantity -= n
+	it.Quantity += n
 	return it
 }
