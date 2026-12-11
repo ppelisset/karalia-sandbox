@@ -18,3 +18,8 @@ func Reserve(it *Item, n int) bool {
 func Release(it *Item, n int) {
 	it.Quantity += n
 }
+
+// Available returns how many units of the item can still be reserved.
+func Available(it Item) int {
+	return it.Quantity
+}
