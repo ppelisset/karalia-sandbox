@@ -28,3 +28,8 @@ func Available(it Item) int {
 func Empty(it Item) bool {
 	return it.Quantity == 0
 }
+
+// Full reports whether the item has at least max units.
+func Full(it Item, max int) bool {
+	return it.Quantity >= max
+}
