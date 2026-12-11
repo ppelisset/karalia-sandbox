@@ -23,3 +23,8 @@ func Release(it *Item, n int) {
 func Available(it Item) int {
 	return it.Quantity
 }
+
+// Empty reports whether no unit of the item is left.
+func Empty(it Item) bool {
+	return it.Quantity == 0
+}
