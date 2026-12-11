@@ -10,3 +10,9 @@ func TestInStock(t *testing.T) {
 		t.Error("an item with one unit is in stock")
 	}
 }
+
+func TestLowStock(t *testing.T) {
+	if !LowStock(Item{Quantity: 1}, 5) {
+		t.Error("one unit is below a threshold of five")
+	}
+}
