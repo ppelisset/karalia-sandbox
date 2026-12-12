@@ -4,3 +4,8 @@ package inventory
 func InStock(it Item) bool {
 	return it.Quantity > 0
 }
+
+func Remove(it Item, n int) Item {
+	it.Quantity -= n
+	return it
+}
