@@ -3,6 +3,14 @@ review:
   language: fr
   auto: false
   skip_labels: [skip-review, wip]
+  # Guidance files selected by the changed paths (BACK-991).
+  instructions:
+    - path: .karalia/review/docs.md
+      paths: ["**/*.md"]
+    - path: .karalia/review/inventory.md
+      paths: ["inventory/**"]
+    - path: .karalia/review/tests.md
+      paths: ["**/*_test.go"]
 hooks:
   env:
     FROM_REPO: sandbox-main
