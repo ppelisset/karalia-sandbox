@@ -10,3 +10,12 @@ func TestInStock(t *testing.T) {
 		t.Error("an item with one unit is in stock")
 	}
 }
+
+func TestTotalUnits(t *testing.T) {
+	if got := TotalUnits(nil); got != 0 {
+		t.Errorf("TotalUnits(nil) = %d, want 0", got)
+	}
+	if got := TotalUnits([]Item{{Quantity: 2}, {Quantity: 3}}); got != 5 {
+		t.Errorf("TotalUnits = %d, want 5", got)
+	}
+}
