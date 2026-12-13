@@ -1,9 +1,10 @@
-# Karalia configuration of this repository (BACK-978), read on the default branch.
+# Karalia configuration of this repository, read on the default branch.
 review:
   language: fr
-  auto: false
+  auto: true
+  approve: true
   skip_labels: [skip-review, wip]
-  # Guidance files selected by the changed paths (BACK-991).
+  # Guidance files selected by the changed paths.
   instructions:
     - path: .karalia/review/docs.md
       paths: ["**/*.md"]
@@ -11,11 +12,3 @@ review:
       paths: ["inventory/**"]
     - path: .karalia/review/tests.md
       paths: ["**/*_test.go"]
-hooks:
-  env:
-    FROM_REPO: sandbox-main
-  prepare:
-    command: [.karalia/hooks/prepare.sh]
-    timeout: 2m
-  cleanup:
-    command: [.karalia/hooks/cleanup.sh]
