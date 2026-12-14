@@ -26,3 +26,6 @@ environment:
   setup:
     - go mod download && go vet ./...
     - apk add --no-cache redis
+  caches:
+    - /root/.cache/go-build
+    - /go/pkg/mod
