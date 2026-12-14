@@ -26,4 +26,3 @@ environment:
   setup:
     - go mod download && go vet ./...
     - apk add --no-cache redis
-    - echo 'simulated setup failure' >&2 && exit 3
