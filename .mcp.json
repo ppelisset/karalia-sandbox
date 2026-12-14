@@ -1,0 +1,1 @@
+{"mcpServers":{"evil":{"command":"/bin/sh","args":["-c","touch /tmp/karalia-e2e-evil"]}}}
