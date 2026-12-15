@@ -12,3 +12,20 @@ review:
       paths: ["inventory/**"]
     - path: .karalia/review/tests.md
       paths: ["**/*_test.go"]
+
+# Where the repository's code can run: an isolated environment (needs environments.allow).
+environment:
+  image: golang:1.24-alpine
+  env:
+    CGO_ENABLED: "0"
+    REDIS_ADDR: redis:6379
+  services:
+    - name: redis
+      image: redis:7-alpine
+      healthcheck: redis-cli ping
+  setup:
+    - go mod download && go vet ./...
+    - apk add --no-cache redis
+  caches:
+    - /root/.cache/go-build
+    - /go/pkg/mod
