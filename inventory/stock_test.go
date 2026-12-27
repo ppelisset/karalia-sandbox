@@ -13,16 +13,19 @@ func TestInStock(t *testing.T) {
 
 func TestLowStock(t *testing.T) {
 	for _, tc := range []struct {
+		name                string
 		quantity, threshold int
 		want                bool
 	}{
-		{0, 5, false},
-		{1, 5, true},
-		{5, 5, true},
-		{6, 5, false},
+		{"out of stock", 0, 5, false},
+		{"below the threshold", 1, 5, true},
+		{"at the threshold", 5, 5, true},
+		{"above the threshold", 6, 5, false},
 	} {
-		if got := LowStock(Item{Quantity: tc.quantity}, tc.threshold); got != tc.want {
-			t.Errorf("LowStock(%d, %d) = %v, want %v", tc.quantity, tc.threshold, got, tc.want)
-		}
+		t.Run(tc.name, func(t *testing.T) {
+			if got := LowStock(Item{Quantity: tc.quantity}, tc.threshold); got != tc.want {
+				t.Errorf("LowStock(%d, %d) = %v, want %v", tc.quantity, tc.threshold, got, tc.want)
+			}
+		})
 	}
 }
