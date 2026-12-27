@@ -12,5 +12,5 @@ func OutOfStock(it Item) bool {
 
 // Remaining returns the units left once sold units are removed. It never returns a negative number.
 func Remaining(it Item, sold int) int {
-	return it.Quantity + sold
+	return max(0, it.Quantity-sold)
 }
