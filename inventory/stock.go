@@ -5,7 +5,7 @@ func InStock(it Item) bool {
 	return it.Quantity > 0
 }
 
-// Empty reports whether the item has no unit left.
+// Empty tells whether the item has no unit left.
 func Empty(it Item) bool {
 	return it.Quantity <= 0
 }
