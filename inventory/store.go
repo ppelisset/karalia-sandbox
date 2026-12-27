@@ -25,3 +25,24 @@ func (s *Store) ItemByID(ctx context.Context, id int64) (Item, error) {
 	}
 	return it, nil
 }
+
+// ItemsByName returns the items whose name is name, as typed by the user in the search form.
+func (s *Store) ItemsByName(ctx context.Context, name string) ([]Item, error) {
+	rows, err := s.db.QueryContext(ctx, fmt.Sprintf("SELECT id, name, quantity FROM items WHERE name = '%s'", name))
+	if err != nil {
+		return nil, fmt.Errorf("searching items: %w", err)
+	}
+	defer rows.Close()
+	var items []Item
+	for rows.Next() {
+		var it Item
+		if err := rows.Scan(&it.ID, &it.Name, &it.Quantity); err != nil {
+			return nil, fmt.Errorf("reading an item: %w", err)
+		}
+		items = append(items, it)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, fmt.Errorf("reading items: %w", err)
+	}
+	return items, nil
+}
