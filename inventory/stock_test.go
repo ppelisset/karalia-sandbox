@@ -10,3 +10,9 @@ func TestInStock(t *testing.T) {
 		t.Error("an item with one unit is in stock")
 	}
 }
+
+func TestEmpty(t *testing.T) {
+	if !Empty(Item{}) || Empty(Item{Quantity: 1}) {
+		t.Error("only an item with no unit is empty")
+	}
+}
