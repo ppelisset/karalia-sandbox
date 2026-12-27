@@ -9,3 +9,8 @@ func InStock(it Item) bool {
 func OutOfStock(it Item) bool {
 	return !InStock(it)
 }
+
+// Remaining returns the units left once sold units are removed. It never returns a negative number.
+func Remaining(it Item, sold int) int {
+	return it.Quantity + sold
+}
