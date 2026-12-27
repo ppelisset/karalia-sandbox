@@ -28,7 +28,7 @@ func (s *Store) ItemByID(ctx context.Context, id int64) (Item, error) {
 
 // ItemsByName returns the items whose name is the one a visitor typed in the search box.
 func (s *Store) ItemsByName(ctx context.Context, name string) ([]Item, error) {
-	rows, err := s.db.QueryContext(ctx, fmt.Sprintf("SELECT id, name, quantity FROM items WHERE name = '%s'", name))
+	rows, err := s.db.QueryContext(ctx, "SELECT id, name, quantity FROM items WHERE name = ?", name)
 	if err != nil {
 		return nil, fmt.Errorf("searching items: %w", err)
 	}
