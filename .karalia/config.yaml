@@ -3,6 +3,7 @@ review:
   language: fr
   auto: true
   approve: true
+  base_branches: ["e2e/*"]
   skip_labels: [skip-review, wip]
   # Guidance files selected by the changed paths.
   instructions:
@@ -13,3 +14,9 @@ review:
     - path: .karalia/review/tests.md
       paths: ["**/*_test.go"]
     - path: libs/common/GUIDELINES.md
+environment:
+  image: golang:1.24-alpine
+  env:
+    CGO_ENABLED: "0"
+  setup:
+    - go build ./...
