@@ -13,4 +13,3 @@ review:
     - path: .karalia/review/tests.md
       paths: ["**/*_test.go"]
     - path: libs/common/GUIDELINES.md
-    - path: libs/private/RULES.md

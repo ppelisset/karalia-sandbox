@@ -1,9 +1,3 @@
 [submodule "common"]
 	path = libs/common
 	url = git@github.com:ppelisset/karalia-sandbox.git
-[submodule "private"]
-	path = libs/private
-	url = https://github.com/ppelisset/karalia-sandbox-absent.git
-[submodule "unpushed"]
-	path = libs/unpushed
-	url = ../karalia-sandbox.git
