@@ -1,8 +1,4 @@
 review:
   language: en
-  auto: true
-  approve: true
-  instructions:
-    - path: .karalia/review/inventory.md
-      paths: ["inventory/**"]
-    - path: .karalia/review/stock.md
+  level: deep
+  "``` @karalia-sandbox": 1
