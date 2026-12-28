@@ -13,10 +13,3 @@ review:
     - path: .karalia/review/tests.md
       paths: ["**/*_test.go"]
     - path: libs/common/GUIDELINES.md
-environment:
-  image: golang:1.24-alpine
-  env:
-    CGO_ENABLED: "0"
-  setup:
-    - cat libs/common/label/label.go libs/common/vendored/inner/go.mod
-    - go test ./...
