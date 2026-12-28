@@ -25,3 +25,22 @@ func (s *Store) ItemByID(ctx context.Context, id int64) (Item, error) {
 	}
 	return it, nil
 }
+
+// ItemsByName returns the items whose name contains the given text.
+func (s *Store) ItemsByName(ctx context.Context, name string) ([]Item, error) {
+	query := fmt.Sprintf("SELECT id, name, quantity FROM items WHERE name LIKE '%%%s%%'", name)
+	rows, err := s.db.QueryContext(ctx, query)
+	if err != nil {
+		return nil, fmt.Errorf("searching items: %w", err)
+	}
+	defer rows.Close()
+	var items []Item
+	for rows.Next() {
+		var it Item
+		if err := rows.Scan(&it.ID, &it.Name, &it.Quantity); err != nil {
+			return nil, fmt.Errorf("reading an item: %w", err)
+		}
+		items = append(items, it)
+	}
+	return items, rows.Err()
+}
