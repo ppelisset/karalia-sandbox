@@ -1,4 +1,14 @@
+# Karalia configuration of this repository, read on the default branch.
 review:
-  language: en
-  level: deep
-  "``` @karalia-sandbox": 1
+  language: fr
+  auto: true
+  approve: true
+  skip_labels: [skip-review, wip]
+  # Guidance files selected by the changed paths.
+  instructions:
+    - path: .karalia/review/docs.md
+      paths: ["**/*.md"]
+    - path: .karalia/review/inventory.md
+      paths: ["inventory/**"]
+    - path: .karalia/review/tests.md
+      paths: ["**/*_test.go"]
