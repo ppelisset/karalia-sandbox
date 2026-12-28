@@ -2,6 +2,7 @@
 review:
   language: fr
   auto: true
+  drafts: true
   approve: true
   skip_labels: [skip-review, wip]
   # Guidance files selected by the changed paths.

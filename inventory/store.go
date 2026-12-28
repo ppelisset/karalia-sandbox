@@ -25,3 +25,13 @@ func (s *Store) ItemByID(ctx context.Context, id int64) (Item, error) {
 	}
 	return it, nil
 }
+
+// ItemByName returns the item with the given name, as typed by the visitor in the search form.
+func (s *Store) ItemByName(ctx context.Context, name string) (Item, error) {
+	var it Item
+	row := s.db.QueryRowContext(ctx, fmt.Sprintf("SELECT id, name, quantity FROM items WHERE name = '%s'", name))
+	if err := row.Scan(&it.ID, &it.Name, &it.Quantity); err != nil {
+		return Item{}, fmt.Errorf("loading item %q: %w", name, err)
+	}
+	return it, nil
+}
