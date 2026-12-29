@@ -25,3 +25,21 @@ func (s *Store) ItemByID(ctx context.Context, id int64) (Item, error) {
 	}
 	return it, nil
 }
+
+// ItemsByName returns the items with the given name.
+func (s *Store) ItemsByName(ctx context.Context, name string) ([]Item, error) {
+	rows, err := s.db.QueryContext(ctx, fmt.Sprintf("SELECT id, name, quantity FROM items WHERE name = '%s'", name))
+	if err != nil {
+		return nil, fmt.Errorf("loading items %q: %w", name, err)
+	}
+	defer rows.Close()
+	var items []Item
+	for rows.Next() {
+		var it Item
+		if err := rows.Scan(&it.ID, &it.Name, &it.Quantity); err != nil {
+			return nil, fmt.Errorf("loading items %q: %w", name, err)
+		}
+		items = append(items, it)
+	}
+	return items, rows.Err()
+}
