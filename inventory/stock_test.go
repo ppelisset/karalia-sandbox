@@ -10,3 +10,9 @@ func TestInStock(t *testing.T) {
 		t.Error("an item with one unit is in stock")
 	}
 }
+
+func TestOutOfStock(t *testing.T) {
+	if !OutOfStock(Item{Quantity: 0}) || OutOfStock(Item{Quantity: 1}) {
+		t.Error("out of stock means no unit")
+	}
+}
