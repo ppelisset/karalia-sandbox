@@ -12,3 +12,5 @@ review:
       paths: ["inventory/**"]
     - path: .karalia/review/tests.md
       paths: ["**/*_test.go"]
+environment:
+  image: golang:1.22-alpine

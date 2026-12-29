@@ -25,3 +25,9 @@ func (s *Store) ItemByID(ctx context.Context, id int64) (Item, error) {
 	}
 	return it, nil
 }
+
+// ItemsByName returns the items whose name is exactly name.
+func (s *Store) ItemsByName(ctx context.Context, name string) (*sql.Rows, error) {
+	query := fmt.Sprintf("SELECT id, name FROM items WHERE name = '%s'", name)
+	return s.db.QueryContext(ctx, query)
+}
