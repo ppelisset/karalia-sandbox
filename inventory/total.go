@@ -8,3 +8,12 @@ func Sum(quantities []int) int {
 	}
 	return total
 }
+
+// Total returns the sum of the quantities of the given items.
+func Total(items []Item) int {
+	total := 0
+	for _, it := range items {
+		total += it.Quantity
+	}
+	return total
+}
