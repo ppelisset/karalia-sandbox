@@ -9,7 +9,7 @@ func Sum(quantities []int) int {
 	return total
 }
 
-// Total returns the sum of the quantities of the given items.
+// Total returns the sum of the quantities of the given items, 0 for none.
 func Total(items []Item) int {
 	total := 0
 	for _, it := range items {
