@@ -12,9 +12,20 @@ func TestInStock(t *testing.T) {
 }
 
 func TestOutOfStock(t *testing.T) {
-	for quantity, want := range map[int]bool{-1: true, 0: true, 1: false} {
-		if got := OutOfStock(Item{Quantity: quantity}); got != want {
-			t.Errorf("OutOfStock with %d units = %v, want %v", quantity, got, want)
-		}
+	tests := []struct {
+		name     string
+		quantity int
+		want     bool
+	}{
+		{name: "negative quantity", quantity: -1, want: true},
+		{name: "no unit", quantity: 0, want: true},
+		{name: "one unit", quantity: 1, want: false},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			if got := OutOfStock(Item{Quantity: tt.quantity}); got != tt.want {
+				t.Errorf("OutOfStock = %v, want %v", got, tt.want)
+			}
+		})
 	}
 }
