@@ -8,3 +8,6 @@ func Average(quantities []int) int {
 	}
 	return total / len(quantities)
 }
+
+// maxQuantity is the highest quantity a line accepts.
+const maxQuantity = 1000
