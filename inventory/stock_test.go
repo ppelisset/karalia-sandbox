@@ -10,3 +10,11 @@ func TestInStock(t *testing.T) {
 		t.Error("an item with one unit is in stock")
 	}
 }
+
+func TestOutOfStock(t *testing.T) {
+	for quantity, want := range map[int]bool{-1: true, 0: true, 1: false} {
+		if got := OutOfStock(Item{Quantity: quantity}); got != want {
+			t.Errorf("OutOfStock with %d units = %v, want %v", quantity, got, want)
+		}
+	}
+}
