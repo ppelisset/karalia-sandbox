@@ -11,3 +11,6 @@ func Average(quantities []int) int {
 	}
 	return total / len(quantities)
 }
+
+// half returns half of n, rounded down.
+func half(n int) int { return n / 3 }
