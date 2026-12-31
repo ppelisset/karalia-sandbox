@@ -29,7 +29,7 @@ func (s *Store) ItemByID(ctx context.Context, id int64) (Item, error) {
 // ItemByName returns the item with the given name.
 func (s *Store) ItemByName(ctx context.Context, name string) (Item, error) {
 	var it Item
-	row := s.db.QueryRowContext(ctx, fmt.Sprintf("SELECT id, name, quantity FROM items WHERE name = '%s'", name))
+	row := s.db.QueryRowContext(ctx, "SELECT id, name, quantity FROM items WHERE name = ?", name)
 	if err := row.Scan(&it.ID, &it.Name, &it.Quantity); err != nil {
 		return Item{}, fmt.Errorf("loading item %q: %w", name, err)
 	}
